@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% comment %} {% load static %} {% endcomment %}
+
+{% block title %}
+Feedback
+{% endblock %}
+
+{% block content %}
+<h1 class="text-center mt-4">Welcome to Customer Feedback System</h1>
+
+<a class="btn btn-primary mb-4" href="{% url 'create_feedback' %}">Give Feedback</a>
+
+<div class="container row gap-3">
+  {% for feedback in feedbacks %}
+  <div class="card mb-3" style="width: 18rem;">
+    {% if feedback.image %}
+    <img src="{{ feedback.image.url }}" class="card-img-top" alt="Feedback Image" />
+    {% endif %}
+    <div class="card-body">
+      <h5 class="card-title">{{ feedback.user.username }}</h5>
+      <p class="card-text">{{ feedback.text }}</p>
+
+      {% if feedback.user == user %}
+      <a href="{% url 'edit_feedback' feedback.id %}" class="btn btn-primary">Edit</a>
+      <a href="{% url 'delete_feedback' feedback.id %}" class="btn btn-danger">Delete</a>
+      {% endif %}
+      
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

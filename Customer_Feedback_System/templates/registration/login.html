@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow-sm p-4" style="width: 100%; max-width: 400px;">
+    <h2 class="text-center mb-4">Login</h2>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <div class="d-grid mt-3">
+        <button class="btn btn-primary" type="submit">Login</button>
+      </div>
+    </form>
+
+    <p class="text-center mt-3 mb-0">
+      Don't have an account?
+      <a href="{% url 'register' %}" class="text-decoration-none">Register here</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
